@@ -18,7 +18,6 @@ import {
   getNgssmActionsCellColDef,
   NgssmAgGridConfig,
   NgssmAgGridDirective,
-  NgssmAgGridThemeDirective,
   NgssmClearSelectedRowsAction
 } from 'ngssm-ag-grid';
 import { NgssmComponentOverlayDirective } from 'ngssm-toolkit';
@@ -38,7 +37,6 @@ import { TodoItemComponent } from '../todo-item/todo-item.component';
     MatCheckboxModule,
     AgGridModule,
     NgssmAgGridDirective,
-    NgssmAgGridThemeDirective,
     NgssmComponentOverlayDirective,
     NgssmDataReloadButtonComponent,
     TodoItemComponent

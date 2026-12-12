@@ -4,14 +4,13 @@ import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/m
 import { AgGridAngular } from 'ag-grid-angular';
 import { GridOptions, ValueGetterParams } from 'ag-grid-community';
 
-import { NgssmAgGridThemeDirective } from 'ngssm-ag-grid';
 import { dataSourceToSignal, NgssmDataReloadButtonComponent } from 'ngssm-data';
 
 import { AlertRule, alertRulesKey } from '../../model';
 
 @Component({
   selector: 'app-alert-rules',
-  imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent, AgGridAngular, NgssmDataReloadButtonComponent, NgssmAgGridThemeDirective],
+  imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent, AgGridAngular, NgssmDataReloadButtonComponent],
   templateUrl: './alert-rules.component.html',
   styleUrl: './alert-rules.component.scss'
 })

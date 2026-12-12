@@ -25,7 +25,7 @@
         <mat-checkbox [formControl]="deleteHiddenControl">Delete hidden?</mat-checkbox>
       </div>
 
-      <ag-grid-angular ngssmAgGridTheme class="fxFlex" [gridOptions]="gridOptions" [rowData]="todoItems()" [ngssmAgGrid]="agGridConfig">
+      <ag-grid-angular class="fxFlex" [gridOptions]="gridOptions" [rowData]="todoItems()" [ngssmAgGrid]="agGridConfig">
       </ag-grid-angular>
     </div>
   </mat-card-content>

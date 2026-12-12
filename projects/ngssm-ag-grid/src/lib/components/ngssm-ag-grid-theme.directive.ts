@@ -4,6 +4,10 @@ import { AgGridAngular } from 'ag-grid-angular';
 
 import { NgssmAgGridOptions, NGSSM_AG_GRID_OPTIONS } from '../ngssm-ag-grid-options';
 
+/**
+ * @deprecated Applies a legacy AG Grid CSS theme class. AG Grid's legacy theming mode is deprecated;
+ * use the AG Grid Theming API instead.
+ */
 @Directive({
   selector: '[ngssmAgGridTheme]'
 })
@@ -14,7 +18,7 @@ export class NgssmAgGridThemeDirective {
   private agGridAngular = inject(AgGridAngular);
 
   constructor() {
-    this.className = (this.options ?? new NgssmAgGridOptions()).theme;
+    this.className = (this.options ?? new NgssmAgGridOptions()).theme ?? 'ag-theme-material';
     if (this.agGridAngular.statusBar === undefined) {
       this.agGridAngular.statusBar = this.options?.statusBar;
     }
