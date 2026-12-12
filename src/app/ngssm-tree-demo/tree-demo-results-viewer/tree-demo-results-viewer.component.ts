@@ -5,11 +5,11 @@ import { AgGridModule } from 'ag-grid-angular';
 
 import { createSignal, Store } from 'ngssm-store';
 import { NgssmTreeNode, selectNgssmTreeState } from 'ngssm-tree';
-import { NgssmAgGridConfig, NgssmAgGridDirective, NgssmAgGridThemeDirective } from 'ngssm-ag-grid';
+import { NgssmAgGridConfig, NgssmAgGridDirective } from 'ngssm-ag-grid';
 
 @Component({
   selector: 'ngssm-tree-demo-results-viewer',
-  imports: [AgGridModule, NgssmAgGridDirective, NgssmAgGridThemeDirective],
+  imports: [AgGridModule, NgssmAgGridDirective],
   templateUrl: './tree-demo-results-viewer.component.html',
   styleUrls: ['./tree-demo-results-viewer.component.scss']
 })

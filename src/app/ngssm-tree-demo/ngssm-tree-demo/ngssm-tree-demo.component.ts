@@ -16,19 +16,11 @@ import {
   selectNgssmTreeState,
   SelectNodeAction
 } from 'ngssm-tree';
-import { NgssmAgGridConfig, NgssmAgGridDirective, NgssmAgGridThemeDirective } from 'ngssm-ag-grid';
+import { NgssmAgGridConfig, NgssmAgGridDirective } from 'ngssm-ag-grid';
 
 @Component({
   selector: 'ngssm-ngssm-tree-demo',
-  imports: [
-    MatCardModule,
-    MatIconModule,
-    AgGridModule,
-    NgssmTreeComponent,
-    NgssmBreadcrumbComponent,
-    NgssmAgGridDirective,
-    NgssmAgGridThemeDirective
-  ],
+  imports: [MatCardModule, MatIconModule, AgGridModule, NgssmTreeComponent, NgssmBreadcrumbComponent, NgssmAgGridDirective],
   templateUrl: './ngssm-tree-demo.component.html',
   styleUrls: ['./ngssm-tree-demo.component.scss']
 })

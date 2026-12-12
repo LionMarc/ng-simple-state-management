@@ -66,7 +66,6 @@ export const appConfig: ApplicationConfig = {
     provideNgssmTree(),
     provideNgssmNavigation(),
     provideNgssmAgGrid({
-      theme: 'ag-theme-alpine',
       statusBar: {
         statusPanels: [
           {

@@ -9,7 +9,7 @@ import { ColDef, StatusPanelDef } from 'ag-grid-community';
  * - loadSavedGridStatesAtStartup: If true, grid states saved in local storage are loaded during app initialization.
  */
 export class NgssmAgGridOptions {
-  theme = 'ag-theme-material';
+  theme? = 'ag-theme-material';
   statusBar:
     | {
         statusPanels: StatusPanelDef[];

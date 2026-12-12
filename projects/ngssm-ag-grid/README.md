@@ -9,7 +9,7 @@
 - Optionally keeps selected row IDs in the store and restores the selection when the grid is initialized.
 - Exposes selected row IDs as a reactive signal for a grid.
 - Can save and restore column state using browser `localStorage`. Startup loading and the grid context-menu commands can be enabled through configuration.
-- Includes a theme directive, action cell renderer, confirmation popup, base cell editor, and column-definition helpers.
+- Includes a deprecated legacy theme directive, action cell renderer, confirmation popup, base cell editor, and column-definition helpers.
 
 ## Setup
 
@@ -31,6 +31,18 @@ export const appConfig = {
 
 Set `loadSavedGridStatesAtStartup` to `true` to load grids with saved column state from `localStorage` during application startup. It is optional and defaults to disabled.
 
+## Configure AG Grid theming
+
+Use AG Grid's Theming API instead of the deprecated `NgssmAgGridThemeDirective`, which applies a legacy CSS theme class. Configure a theme globally before bootstrapping the application:
+
+```ts
+import { provideGlobalGridOptions, themeQuartz } from 'ag-grid-community';
+
+provideGlobalGridOptions({ theme: themeQuartz });
+```
+
+The theme can also be configured on an individual grid through its `GridOptions`. With the Theming API, do not import the legacy AG Grid theme CSS files.
+
 ## Use the grid directive
 
 Import `AgGridAngular` and the NgSsm directives into the component that declares the grid:
@@ -38,13 +50,12 @@ Import `AgGridAngular` and the NgSsm directives into the component that declares
 ```ts
 import { Component } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
-import { NgssmAgGridDirective, NgssmAgGridThemeDirective } from 'ngssm-ag-grid';
+import { NgssmAgGridDirective } from 'ngssm-ag-grid';
 
 @Component({
-  imports: [AgGridAngular, NgssmAgGridDirective, NgssmAgGridThemeDirective],
+  imports: [AgGridAngular, NgssmAgGridDirective],
   template: `
     <ag-grid-angular
-      ngssmAgGridTheme
       [ngssmAgGrid]="{ gridId: 'orders', keepSelection: true }"
       [rowData]="orders"
       [columnDefs]="columnDefs"
@@ -82,7 +93,7 @@ The returned signal updates when the selection in the store changes or, when giv
 - `canSaveOnDiskColumnStates`: add save, restore, and reset commands to the grid context menu. This feature requires the AG Grid Enterprise context menu.
 - `getContextMenuItems`: provide custom context-menu items.
 
-The provider accepts `theme`, `defaultColDef`, and `statusBar` options as well. The `ngssmAgGridTheme` directive applies the configured theme class and supplies the optional defaults when they are not already set on the grid.
+The provider also accepts `defaultColDef` and `statusBar` options. The deprecated `NgssmAgGridThemeDirective` applies those values when they are not already set on the grid; new integrations should configure them directly in `GridOptions`. Its `theme` provider option applies a legacy CSS theme class and is deprecated; use AG Grid's Theming API instead.
 
 ## Actions
 
